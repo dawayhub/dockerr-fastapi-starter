@@ -1,8 +1,8 @@
 /* Minimal, clean, responsive card grid */
 :root {
-  --bg: #f7f7f8;
+  --bg: #3898ff;
   --card-bg: #ffffff;
-  --text: #0f172a;
+  --text: #1f1f1f;
   --muted: #475569;
   --shadow: 0 6px 24px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04);
   --radius: 14px;
@@ -12,11 +12,54 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 70% 120%, #2b2d42 0%, #1a1a2e 60%, #0f1021 100%);
   color: var(--text);
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+}
+
+
+/* เพิ่มดาว */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px);
+  background-size: 1200px 800px, 800px 600px, 400px 300px;
+  background-position: 0 0, 200px 100px, 100px 200px;
+  opacity: 0.25;
+}
+
+/* เพิ่มโลกที่มุมล่าง */
+body::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  bottom: -60px;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 320px;
+  z-index: 1;
+  background: url('https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg') no-repeat center/cover;
+  border-radius: 50%;
+  box-shadow: 0 0 60px 20px #1e90ff55, 0 0 120px 60px #0f1021cc;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* เพิ่ม z-index ให้ main อยู่เหนือโลก */
+main.container {
+  position: relative;
+  z-index: 2;
 }
 
 .container {
